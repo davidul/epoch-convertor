@@ -2,8 +2,9 @@ package cmd
 
 import (
 	"fmt"
-	"github.com/spf13/cobra"
 	"time"
+
+	"github.com/spf13/cobra"
 )
 
 var addCmd = &cobra.Command{
@@ -51,7 +52,7 @@ var addCmd = &cobra.Command{
 		if err != nil {
 			return
 		}
-		_, err = fmt.Fprintf(cmd.OutOrStdout(), "\t Unix epoch miliseconds: %d\n", now.UnixMilli())
+		_, err = fmt.Fprintf(cmd.OutOrStdout(), "\t Unix epoch miliseconds: %d\n", date.UnixMilli())
 		if err != nil {
 			return
 		}
