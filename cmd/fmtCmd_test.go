@@ -15,6 +15,26 @@ func TestExecute_Fmt(t *testing.T) {
 	RootCmd.SetErr(b)
 	RootCmd.SetArgs([]string{"fmt"})
 	SetStaticTime(&pkg.MockTime{})
-	RootCmd.Execute()
+
+	err := RootCmd.Execute()
+	if !assert.NoError(t, err, "fmt command should execute without error") {
+		return
+	}
 	assert.Equal(t, output, b.String())
+}
+
+func TestExecute_FmtWithRef(t *testing.T) {
+	b := new(bytes.Buffer)
+	RootCmd.SetOut(b)
+	RootCmd.SetErr(b)
+	RootCmd.SetArgs([]string{"fmt", "--ref"})
+	SetStaticTime(&pkg.MockTime{})
+
+	err := RootCmd.Execute()
+	if !assert.NoError(t, err, "fmt command should execute without error") {
+		return
+	}
+	// --ref should print all formats plus the reference section
+	assert.Contains(t, b.String(), "Reference    01/01 12:00:00AM '19 +0000")
+	assert.Contains(t, b.String(), "Reference: https://golang.org/pkg/time/#pkg-constants")
 }
