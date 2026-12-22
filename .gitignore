@@ -1,0 +1,17 @@
+# JetBrains IDE
+.idea/
+*.iml
+
+# macOS
+.DS_Store
+
+# Go build artifacts and binaries
+/epc
+*.test
+*.out
+coverage.out
+coverage.html
+
+# Security scanner output (if any local reports are generated)
+*gitleaks*.json
+*.sarif
