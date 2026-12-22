@@ -3,8 +3,9 @@ package cmd
 import (
 	"bytes"
 	"epc/pkg"
-	"github.com/stretchr/testify/assert"
 	"testing"
+
+	"github.com/stretchr/testify/assert"
 )
 
 func Test_Execute_Add(t *testing.T) {
@@ -25,7 +26,7 @@ func Test_Execute_Add(t *testing.T) {
 	if !assert.NoError(t, err, "add command should execute without error") {
 		return
 	}
-	assert.Equal(t, "Now Tue Jan  1 00:00:00 UTC 2019\nAdd 0 year(s) 0 month(s) 1 day(s)\nWed Jan  2 00:00:00 UTC 2019\n\t Unix epoch seconds: 1546387200\n\t Unix epoch miliseconds: 1546300800000\n", b.String())
+	assert.Equal(t, "Now Tue Jan  1 00:00:00 UTC 2019\nAdd 0 year(s) 0 month(s) 1 day(s)\nWed Jan  2 00:00:00 UTC 2019\n\t Unix epoch seconds: 1546387200\n\t Unix epoch miliseconds: 1546387200000\n", b.String())
 }
 
 func Test_Execute_Add_NegativeOffset(t *testing.T) {
@@ -47,5 +48,5 @@ func Test_Execute_Add_NegativeOffset(t *testing.T) {
 	// MockTime is 2019-01-01 UTC; one month earlier is 2018-12-01 UTC (a Saturday).
 	// Note: this expected output also encodes the known bug in addCmd.go, which
 	// prints now.UnixMilli() instead of date.UnixMilli() for the milliseconds line.
-	assert.Equal(t, "Now Tue Jan  1 00:00:00 UTC 2019\nAdd 0 year(s) -1 month(s) 0 day(s)\nSat Dec  1 00:00:00 UTC 2018\n\t Unix epoch seconds: 1543622400\n\t Unix epoch miliseconds: 1546300800000\n", b.String())
+	assert.Equal(t, "Now Tue Jan  1 00:00:00 UTC 2019\nAdd 0 year(s) -1 month(s) 0 day(s)\nSat Dec  1 00:00:00 UTC 2018\n\t Unix epoch seconds: 1543622400\n\t Unix epoch miliseconds: 1543622400000\n", b.String())
 }

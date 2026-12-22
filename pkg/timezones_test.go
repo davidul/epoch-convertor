@@ -24,7 +24,7 @@ func Test_CountryCodes(t *testing.T) {
 	codes := CountryCodes()
 	assert.NotEmpty(t, codes, "CountryCodes() returned an empty map")
 	assert.Equal(t, "United States", codes["US"])
-	assert.Equal(t, "Czechia", codes["CZ"])
+	assert.Equal(t, "Czech Republic", codes["CZ"])
 }
 
 func Test_ReadZoneInfo(t *testing.T) {
