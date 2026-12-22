@@ -1,9 +1,10 @@
 # Epoch converter
+
 Simple util for time formatting
 
 ## Commands
 
-Without parameters prints current datetime and its 
+Without parameters prints current datetime and its
 representation in unix seconds.
 
 ```shell
@@ -23,7 +24,7 @@ Available commands:
     stopwatch   runs stop watch in terminal
     tz          tz
     unix        unix converts unix timestamp with different precisions
-  ```
+```
 
 Available flags
 
@@ -50,6 +51,7 @@ Six months ago
 ```
 
 Millis one year ago
+
 ```shell
 ./epc --year -1 --millis
 ```
@@ -68,7 +70,7 @@ Move time there and back with `--day`, `--month` and
 
 ```shell
 ./epc --day 100 --month -3 --year 10                                                           
-Time in custom format 2032-12-18T15:41:21+01:00
+Time in custom format 2032-12-18T15:41:21+01:00 
 Unix seconds = 1986993681 
 ```
 
@@ -89,6 +91,7 @@ Offset: 7200
 ## stopwatch
 
 `stopwatch` runs stop watch in terminal
+
 ```shell
 ./epc stopwatch 
 00:00:05
@@ -108,7 +111,9 @@ provide the precision of the timestamp.
 --millis          unix time in millis
 --seconds         unix time in seconds
 ```
+
 If no precision is provided, it will try all.
+
 ```shell
 ./epc parse 1234556666 
 From millis Thursday, 15-Jan-70 07:55:56 CET 
@@ -124,27 +129,29 @@ fmt - prints current time in different formats
 ```shell
 ./epc fmt
 
-ANSIC    Sun Nov  5 17:09:13 2023 
-Kitchen  5:09PM 
-RFC822   05 Nov 23 17:09 CET 
-RFC822Z 05 Nov 23 17:09 +0100 
-RFC850   Sunday, 05-Nov-23 17:09:13 CET 
-RFC1123  Sun, 05 Nov 2023 17:09:13 CET 
-RFC1123Z Sun, 05 Nov 2023 17:09:13 +0100 
-RFC3339  2023-11-05T17:09:13+01:00 
+Reference  2023-11-05T17:09:13+01:00 
+ANSIC      Sun Nov  5 17:09:13 2023 
+Kitchen    5:09PM 
+RFC822     05 Nov 23 17:09 +0100 
+RFC822Z    05 Nov 23 17:09 +0100 
+RFC850     Sunday, 05-Nov-23 17:09:13 CET 
+RFC1123   Sun, 05 Nov 2023 17:09:13 CET 
+RFC1123Z  Sun, 05 Nov 2023 17:09:13 +0100 
+RFC3339   2023-11-05T17:09:13+01:00 
 RFC3339Nano 2023-11-05T17:09:13.083371+01:00 
-UnixDate Sun Nov  5 17:09:13 CET 2023 
-RubyDate Sun Nov 05 17:09:13 +0100 2023 
-Stamp Nov  5 17:09:13 
+UnixDate  Sun Nov  5 17:09:13 CET 2023 
+RubyDate  Sun Nov 05 17:09:13 +0100 2023 
+Stamp     Nov  5 17:09:13 
 Stamp Milli Nov  5 17:09:13.083 
 Stamp Micro Nov  5 17:09:13.083371 
 Stamp Nano Nov  5 17:09:13.083371000 
-DateOnly 2023-11-05 
-DateOnly 2023-11-05 17:09:13 
-TimeOnly 17:09:13 
+DateOnly  2023-11-05 
+DateTime  2023-11-05 17:09:13 
+TimeOnly  17:09:13 
 ```
 
 You can include the reference format itself
+
 ```shell
 ./epc fmt --ref
 ```
@@ -161,9 +168,6 @@ You can include the reference format itself
 ./epc parse --date "2023-09-15T14:30:00" --in "2006-01-02T15:04:05" --tz "Europe/London" --out rfc3339
 
 ./epc parse --date "2023-09-15T14:30:00" --in "2006-01-02T15:04:05" --out "2006-01-02 15:04:05"
-
-
-
 ```
 
 ## tz
