@@ -2,9 +2,10 @@ package cmd
 
 import (
 	"fmt"
-	"github.com/spf13/cobra"
 	"strconv"
 	"time"
+
+	"github.com/spf13/cobra"
 )
 
 var unixCmd = &cobra.Command{
@@ -29,7 +30,7 @@ var unixCmd = &cobra.Command{
 			fmt.Println(err)
 		}
 
-		micro, err := cmd.Flags().GetBool("micro")
+		micro, err := cmd.Flags().GetBool("micros")
 		if err != nil {
 			fmt.Println(err)
 		}

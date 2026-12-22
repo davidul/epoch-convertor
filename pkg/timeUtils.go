@@ -3,54 +3,75 @@ package pkg
 import (
 	"epc/models"
 	"fmt"
-	"github.com/spf13/cobra"
+	"io"
 	"time"
+
+	"github.com/spf13/cobra"
 )
 
-func PrintFormats(t time.Time, cmd *cobra.Command) {
-
-	fmt.Fprintf(cmd.OutOrStdout(), "Reference    %s \n", t.Format(time.Layout))
-	fmt.Fprintf(cmd.OutOrStdout(), "ANSIC    %s \n", t.Format(time.ANSIC))
-	fmt.Fprintf(cmd.OutOrStdout(), "Kitchen  %s \n", t.Format(time.Kitchen))
-	fmt.Fprintf(cmd.OutOrStdout(), "RFC822   %s \n", t.Format(time.RFC822))
-	fmt.Fprintf(cmd.OutOrStdout(), "RFC822Z %s \n", t.Format(time.RFC822Z))
-	fmt.Fprintf(cmd.OutOrStdout(), "RFC850   %s \n", t.Format(time.RFC850))
-	fmt.Fprintf(cmd.OutOrStdout(), "RFC1123  %s \n", t.Format(time.RFC1123))
-	fmt.Fprintf(cmd.OutOrStdout(), "RFC1123Z %s \n", t.Format(time.RFC1123Z))
-	fmt.Fprintf(cmd.OutOrStdout(), "RFC3339  %s \n", t.Format(time.RFC3339))
-	fmt.Fprintf(cmd.OutOrStdout(), "RFC3339Nano %s \n", t.Format(time.RFC3339Nano))
-	fmt.Fprintf(cmd.OutOrStdout(), "UnixDate %s \n", t.Format(time.UnixDate))
-	fmt.Fprintf(cmd.OutOrStdout(), "RubyDate %s \n", t.Format(time.RubyDate))
-	fmt.Fprintf(cmd.OutOrStdout(), "Stamp %s \n", t.Format(time.Stamp))
-	fmt.Fprintf(cmd.OutOrStdout(), "Stamp Milli %s \n", t.Format(time.StampMilli))
-	fmt.Fprintf(cmd.OutOrStdout(), "Stamp Micro %s \n", t.Format(time.StampMicro))
-	fmt.Fprintf(cmd.OutOrStdout(), "Stamp Nano %s \n", t.Format(time.StampNano))
-	fmt.Fprintf(cmd.OutOrStdout(), "DateOnly %s \n", t.Format(time.DateOnly))
-	fmt.Fprintf(cmd.OutOrStdout(), "DateOnly %s \n", t.Format(time.DateTime))
-	fmt.Fprintf(cmd.OutOrStdout(), "TimeOnly %s \n", t.Format(time.TimeOnly))
-
+// formatSpec pairs a human readable label with the Go time layout it
+// represents. Both PrintFormats and PrintReference render from this single
+// source of truth, so the two listings can never drift apart again.
+type formatSpec struct {
+	name   string
+	layout string
 }
 
+var timeFormats = []formatSpec{
+	{"Reference", time.Layout},
+	{"ANSIC", time.ANSIC},
+	{"Kitchen", time.Kitchen},
+	{"RFC822", time.RFC822},
+	{"RFC822Z", time.RFC822Z},
+	{"RFC850", time.RFC850},
+	{"RFC1123", time.RFC1123},
+	{"RFC1123Z", time.RFC1123Z},
+	{"RFC3339", time.RFC3339},
+	{"RFC3339Nano", time.RFC3339Nano},
+	{"UnixDate", time.UnixDate},
+	{"RubyDate", time.RubyDate},
+	{"Stamp", time.Stamp},
+	{"Stamp Milli", time.StampMilli},
+	{"Stamp Micro", time.StampMicro},
+	{"Stamp Nano", time.StampNano},
+	{"DateOnly", time.DateOnly},
+	{"DateTime", time.DateTime},
+	{"TimeOnly", time.TimeOnly},
+}
+
+// formatLabelWidth is the length of the longest label, so the value column
+// always lines up regardless of which formats are added later.
+var formatLabelWidth int
+
+func init() {
+	for _, f := range timeFormats {
+		if len(f.name) > formatLabelWidth {
+			formatLabelWidth = len(f.name)
+		}
+	}
+}
+
+// renderFormatTable writes one "label value" line per format. The value for
+// each row is produced by render; PrintFormats renders the time itself,
+// PrintReference renders the layout pattern.
+func renderFormatTable(w io.Writer, render func(layout string) string) {
+	for _, f := range timeFormats {
+		fmt.Fprintf(w, "%-*s %s \n", formatLabelWidth, f.name, render(f.layout))
+	}
+}
+
+// PrintFormats writes the given time rendered with every predefined format.
+func PrintFormats(t time.Time, cmd *cobra.Command) {
+	renderFormatTable(cmd.OutOrStdout(), func(layout string) string {
+		return t.Format(layout)
+	})
+}
+
+// PrintReference writes every predefined format along with its layout pattern.
 func PrintReference(cmd *cobra.Command) {
-	fmt.Fprintf(cmd.OutOrStdout(), "Reference    %s \n", time.Layout)
-	fmt.Fprintf(cmd.OutOrStdout(), "ANSIC    %s \n", time.ANSIC)
-	fmt.Fprintf(cmd.OutOrStdout(), "Kitchen  %s \n", time.Kitchen)
-	fmt.Fprintf(cmd.OutOrStdout(), "RFC822   %s \n", time.RFC822)
-	fmt.Fprintf(cmd.OutOrStdout(), "RFC822Z %s \n", time.RFC822Z)
-	fmt.Fprintf(cmd.OutOrStdout(), "RFC850   %s \n", time.RFC850)
-	fmt.Fprintf(cmd.OutOrStdout(), "RFC1123  %s \n", time.RFC1123)
-	fmt.Fprintf(cmd.OutOrStdout(), "RFC1123Z %s \n", time.RFC1123Z)
-	fmt.Fprintf(cmd.OutOrStdout(), "RFC3339  %s \n", time.RFC3339)
-	fmt.Fprintf(cmd.OutOrStdout(), "RFC3339Nano %s \n", time.RFC3339Nano)
-	fmt.Fprintf(cmd.OutOrStdout(), "UnixDate %s \n", time.UnixDate)
-	fmt.Fprintf(cmd.OutOrStdout(), "RubyDate %s \n", time.RubyDate)
-	fmt.Fprintf(cmd.OutOrStdout(), "Stamp %s \n", time.Stamp)
-	fmt.Fprintf(cmd.OutOrStdout(), "Stamp Milli %s \n", time.StampMilli)
-	fmt.Fprintf(cmd.OutOrStdout(), "Stamp Micro %s \n", time.StampMicro)
-	fmt.Fprintf(cmd.OutOrStdout(), "Stamp Nano %s \n", time.StampNano)
-	fmt.Fprintf(cmd.OutOrStdout(), "DateOnly %s \n", time.DateOnly)
-	fmt.Fprintf(cmd.OutOrStdout(), "DateOnly %s \n", time.DateTime)
-	fmt.Fprintf(cmd.OutOrStdout(), "TimeOnly %s \n", time.TimeOnly)
+	renderFormatTable(cmd.OutOrStdout(), func(layout string) string {
+		return layout
+	})
 }
 
 func PrintNow() {
